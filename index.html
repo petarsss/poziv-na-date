@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Poziv na date</title>
+</head>
+<body>
+    <div id="content">
+        <h2>Hoces na date sa mnom?</h2>
+        <div class="buttons">
+            <button id="yes">Da</button>
+            <div class="move-wrapper">
+                <button id="move">Ne</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const moveBtn = document.getElementById('move');
+        const yesBtn = document.getElementById('yes');
+        const contentBox = document.getElementById('content');
+
+        moveBtn.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - moveBtn.clientWidth;
+            const maxY = window.innerHeight - moveBtn.clientHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            moveBtn.style.position = 'fixed';
+            moveBtn.style.left = `${randomX}px`;
+            moveBtn.style.top = `${randomY}px`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            contentBox.innerHTML = '<h2>Znao sam, vidomo se.</h2>';
+        });
+    </script>
+</body>
+</html>
